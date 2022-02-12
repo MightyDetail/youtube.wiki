@@ -1,4 +1,16 @@
-coming soon...
+# Installation
+```
+curl -fsSL https://get.docker.com -o get-docker.sh
+sudo sh get-docker.sh
+```
+add your user to Docker usergroup
+```
+sudo usermod -aG docker USERNAME
+```
+if curl is no installed on you system
+```
+sudo apt update && sudo apt install curl
+```
 
 # Docker-Compose
 Download latest Docker Compose (latest at date writing this)

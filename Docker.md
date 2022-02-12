@@ -1,5 +1,22 @@
 coming soon...
 
+# Docker-Compose
+Download latest Docker Compose (latest at date writing this)
+```
+sudo curl -L "https://github.com/docker/compose/releases/download/1.27.4/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose
+```
+Apply permissions to execute:
+```
+sudo chmod +x /usr/local/bin/docker-compose
+```
+Create symbolic link:
+```
+sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
+```
+1.27.4 was the latest version available at time writing this.
+
+Check for latest Version at Docker Docs
+
 # Macvlan
 ```
 docker network create -d macvlan --subnet=IPv4/24 --gateway=IPv4GatewayIP --subnet=IPv6::/64 --gateway=IPv6::1 -o parent=eth0  -o macvlan_mode=bridge NAME

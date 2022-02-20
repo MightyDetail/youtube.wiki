@@ -29,6 +29,41 @@ sudo ln -s /usr/local/bin/docker-compose /usr/bin/docker-compose
 
 Check for latest Version at Docker Docs
 
+# Volumes
+ für lokale Dateien
+```
+  musik:
+    driver: local
+    driver_opts:
+      type: none
+      device: /mnt/musik
+      o: bind 
+```
+ Daten über NFS mounten  
+```    
+  serien:
+    driver: local
+    driver_opts:
+      type: nfs4
+      o: "addr=${host},rw"
+      device: ":/mnt/media/serien"
+```
+Daten über SMB mounten
+```
+  filme:
+    driver: local
+    driver_opts:
+      type: cifs
+      o: "username=${username},password=${password},domain=${domain},uid=${uid},gid=${gid},vers=3.0"
+      device: "//${host}/filme"
+```
+Definition
+```
+    volumes:
+      - musik:/media/musik
+      - serien:/media/serien
+      - filme:/media/filme
+```
 # Macvlan
 ```
 docker network create -d macvlan --subnet=IPv4/24 --gateway=IPv4GatewayIP --subnet=IPv6::/64 --gateway=IPv6::1 -o parent=eth0  -o macvlan_mode=bridge NAME

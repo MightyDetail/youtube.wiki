@@ -89,3 +89,29 @@ networks:
       external:
         name: NAME
 ```
+
+### Sample Docker Compose file for only 1 Container
+
+```
+version: '3.3'
+
+services:
+    test:
+      image: ...
+      container_name: test
+      restart: unless-stopped
+      networks:
+          NAME:
+              ipv4_address: 10.2.40...
+
+networks:
+    NAME:
+    driver: macvlan
+    driver_opts:
+      parent: eth0 #Interface name
+    ipam:
+      config:
+        - subnet: 10.2.40.0/24
+          gateway: IPv4GatewayIP
+          ip_range: 10.2.40.50/29 #optional
+```

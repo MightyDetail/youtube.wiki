@@ -66,7 +66,7 @@ Definition
 ```
 # Macvlan
 ```
-docker network create -d macvlan --subnet=IPv4/24 --gateway=IPv4GatewayIP --subnet=IPv6::/64 --gateway=IPv6::1 -o parent=eth0  -o macvlan_mode=bridge NAME
+docker network create -d macvlan --subnet=IPv4/24 --gateway=IPv4GatewayIP --subnet=IPv6::/64 --ip-range=IPv4/24 --gateway=IPv6::1 -o parent=eth0  -o macvlan_mode=bridge NAME
 ```
 
 ### Sample Docker Compose file
@@ -113,5 +113,5 @@ networks:
       config:
         - subnet: 10.2.40.0/24
           gateway: IPv4GatewayIP
-          ip_range: 10.2.40.50/29 #optional
+          ip_range: 10.2.40.48/30 #optional
 ```
